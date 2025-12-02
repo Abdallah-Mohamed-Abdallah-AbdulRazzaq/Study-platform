@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة القمة الشاملة (للدكتورة ريتاج) | 2026</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1565c0;      /* أزرق ملكي */
+            --primary-dark: #0d47a1; /* أزرق داكن */
+            --secondary: #c62828;    /* أحمر للتنبيه */
+            --accent: #fbc02d;       /* ذهبي للإنجاز */
+            --success: #2e7d32;      /* أخضر للنجاح */
+            --bg: #f0f2f5;
+            --text: #1f2937;
+            --white: #ffffff;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 60px; }
+
+        /* --- Header --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: var(--white);
+            padding: 2.5rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1%, transparent 1%);
+            background-size: 20px 20px; opacity: 0.3;
+        }
+
+        header h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 0.5rem; position: relative; }
+        header p { opacity: 0.9; font-size: 1.1rem; position: relative; }
+
+        .countdown-box {
+            display: inline-flex;
+            gap: 15px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            position: relative;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .timer-unit { text-align: center; min-width: 70px; }
+        .timer-val { display: block; font-size: 1.8rem; font-weight: 800; color: var(--accent); line-height: 1; }
+        .timer-label { font-size: 0.85rem; opacity: 0.9; margin-top: 5px; display: block; }
+
+        /* --- Navigation (Scrollable) --- */
+        .nav-container {
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            padding: 10px 5px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none; /* Firefox */
+        }
+        .nav-container::-webkit-scrollbar { display: none; } /* Chrome */
+
+        .nav-btn {
+            background: #f3f4f6;
+            border: none;
+            padding: 10px 18px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            color: #4b5563;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 50px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover { background-color: #e5e7eb; color: var(--primary); transform: translateY(-1px); }
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 4px 10px rgba(21, 101, 192, 0.3);
+        }
+
+        /* --- Main Layout --- */
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 15px; }
+        
+        .tab-content { display: none; animation: slideUp 0.4s ease-out; }
+        .tab-content.active { display: block; }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Cards --- */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        
+        .card:hover { transform: translateY(-2px); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #f3f4f6;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .card-title { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+        
+        .phase-badge {
+            background: var(--primary);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* --- Task Lists (Checkboxes) --- */
+        .task-list { display: flex; flex-direction: column; gap: 10px; }
+        
+        .task-item {
+            display: flex;
+            align-items: flex-start; /* Changed to start for multi-line support */
+            background: #f9fafb;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .task-item:hover { border-color: var(--primary); background: #f0f9ff; }
+        
+        .task-item input[type="checkbox"] {
+            margin-top: 5px; /* Align with text */
+            margin-left: 15px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--success);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .task-item.completed {
+            background-color: #f0fdf4;
+            border-color: #bbf7d0;
+            text-decoration: line-through;
+            color: #86efac;
+            opacity: 0.8;
+        }
+        .task-item.completed span, .task-item.completed strong { color: #166534; text-decoration: none; opacity: 1; } /* Keep text readable */
+
+        /* --- Detailed Tables --- */
+        .schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 1px solid #e5e7eb; }
+        .schedule-table th, .schedule-table td { padding: 15px; text-align: center; border-bottom: 1px solid #e5e7eb; border-left: 1px solid #e5e7eb; }
+        .schedule-table th { background-color: #f8fafc; color: var(--primary-dark); font-weight: 800; border-top: none; }
+        .schedule-table tr:last-child td { border-bottom: none; }
+        .schedule-table tr:nth-child(even) { background-color: #fcfcfc; }
+        .schedule-table tr:hover { background-color: #f1f5f9; }
+        .schedule-table td ul { text-align: right; list-style: none; padding-right: 5px; }
+        .schedule-table td ul li { margin-bottom: 4px; font-size: 0.9rem; position: relative; padding-right: 12px; }
+        .schedule-table td ul li::before { content: '•'; color: var(--secondary); position: absolute; right: 0; font-weight: bold; }
+
+        /* --- Badges & Tags --- */
+        .badge { display: inline-block; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; color: white; white-space: nowrap; }
+        .badge.online { background-color: #0288d1; }
+        .badge.center { background-color: #7b1fa2; }
+        .badge.exam { background-color: #d32f2f; }
+        
+        .date-tag {
+            display: inline-block; background: #fee2e2; color: #991b1b; 
+            padding: 2px 6px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin: 2px; border: 1px solid #fecaca;
+        }
+
+        /* --- Lifestyle Grid --- */
+        .lifestyle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+
+        /* --- Footer --- */
+        footer { text-align: center; padding: 2rem; color: #6b7280; font-size: 0.9rem; border-top: 1px solid #e5e7eb; margin-top: auto; }
+
+        /* --- Phase Colors --- */
+        .phase-dec { border-top-color: var(--primary); }
+        .phase-jan { border-top-color: #8e24aa; }
+        .phase-mar { border-top-color: #00838f; }
+        .phase-apr { border-top-color: #fb8c00; }
+        .phase-may { border-top-color: #d32f2f; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.6rem; }
+            .countdown-box { gap: 10px; padding: 10px; }
+            .timer-val { font-size: 1.4rem; }
+            .schedule-table { display: block; overflow-x: auto; }
+            .schedule-table th, .schedule-table td { min-width: 140px; font-size: 0.9rem; }
+            .nav-btn { padding: 8px 14px; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🚀 منصة القمة الشاملة (للدكتورة ريتاج)</h1>
+    <p>خطة 2026 | علمي علوم | لا مكان للاختصار</p>
+    
+    <div class="countdown-box">
+        <div class="timer-unit"><span class="timer-val" id="days">00</span><span class="timer-label">يوم</span></div>
+        <div class="timer-unit"><span class="timer-val" id="hours">00</span><span class="timer-label">ساعة</span></div>
+        <div class="timer-unit"><span class="timer-val" id="minutes">00</span><span class="timer-label">دقيقة</span></div>
+        <div class="timer-unit"><span class="timer-val" id="seconds">00</span><span class="timer-label">ثانية</span></div>
+    </div>
+</header>
+
+<div class="nav-container">
+    <button class="nav-btn active" onclick="switchTab('today')">📅 اليوم</button>
+    <button class="nav-btn" onclick="switchTab('classes')">🏫 جدول الحصص</button>
+    <button class="nav-btn" onclick="switchTab('december')">1️⃣ الإنقاذ (ديسمبر)</button>
+    <button class="nav-btn" onclick="switchTab('jan-feb')">2️⃣ العُمق (يناير/فبراير)</button>
+    <button class="nav-btn" onclick="switchTab('march')">3️⃣ الختام (مارس)</button>
+    <button class="nav-btn" onclick="switchTab('april')">4️⃣ التفتيت (أبريل)</button>
+    <button class="nav-btn" onclick="switchTab('may')">5️⃣ المحاكاة (مايو)</button>
+    <button class="nav-btn" onclick="switchTab('lifestyle')">🧬 نظام الحياة</button>
+</div>
+
+<main>
+
+    <!-- ================= TAB 1: TODAY (SMART) ================= -->
+    <div id="today" class="tab-content active">
+        <div class="card phase-dec">
+            <div class="card-header">
+                <span class="card-title">📅 جدولك اليوم: <span id="currentDayName" style="color: var(--primary);"></span></span>
+                <span class="phase-badge">الوضع الحالي</span>
+            </div>
+            
+            <div id="dailyRoutineContainer">
+                <!-- Javascript will load the rich HTML content here -->
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-title">🔔 تذكيرات هامة</span></div>
+            <ul style="padding-right: 20px; list-style-type: circle;">
+                <li style="margin-bottom: 8px;">النوم المقدس: <strong>11:30 مساءً</strong> (لأجل الذاكرة طويلة المدى).</li>
+                <li style="margin-bottom: 8px;">الاستيقاظ: <strong>06:00 صباحاً</strong>.</li>
+                <li style="margin-bottom: 8px;">لا تنسَ تسجيل مهامك المنجزة في تبويب "خطة الإنقاذ" أو "المرحلة الحالية".</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= TAB 2: CLASSES SCHEDULE ================= -->
+    <div id="classes" class="tab-content">
+        <div class="card">
+            <div class="card-header"><span class="card-title">🏫 جدول الحصص الثابت (المرجع)</span></div>
+            <p style="margin-bottom: 15px; color: #555; font-size: 0.9rem;">* يتم حل أي تضارب في أيام "الذهب" (الأحد/الأربعاء).</p>
+            
+            <div style="overflow-x:auto;">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>المادة</th>
+                            <th>النوع</th>
+                            <th>التوقيت</th>
+                            <th>التواريخ الهامة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- السبت -->
+                        <tr>
+                            <td rowspan="3"><strong>السبت</strong></td>
+                            <td>عربي</td>
+                            <td><span class="badge online">أونلاين</span></td>
+                            <td>12:00 ظ - 06:30 م</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>كيمياء</td>
+                            <td><span class="badge online">أونلاين</span></td>
+                            <td>06:00 م - 10:00 م</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>جيولوجيا</td>
+                            <td><span class="badge online">أونلاين</span></td>
+                            <td>بعد الكيمياء</td>
+                            <td>-</td>
+                        </tr>
+                        
+                        <!-- الأحد -->
+                        <tr style="background-color: #fffde7;">
+                            <td><strong>الأحد</strong></td>
+                            <td colspan="4" style="color:#f57f17; font-weight:bold;">🌟 يوم الذهب (فاضي) - للمذاكرة والتعويض</td>
+                        </tr>
+
+                        <!-- الاثنين -->
+                        <tr>
+                            <td rowspan="2"><strong>الاثنين</strong></td>
+                            <td>عربي</td>
+                            <td><span class="badge center">سنتر</span></td>
+                            <td>03:00 م - 06:30 م</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>أحياء</td>
+                            <td><span class="badge online">أونلاين</span></td>
+                            <td>تواريخ محددة</td>
+                            <td>
+                                <span class="date-tag">11/3</span> <span class="date-tag">11/10</span> <span class="date-tag">11/17</span> <span class="date-tag">11/24</span> <span class="date-tag">12/1</span> <span class="date-tag">12/22</span>
+                            </td>
+                        </tr>
+
+                        <!-- الثلاثاء -->
+                        <tr>
+                            <td rowspan="2"><strong>الثلاثاء</strong></td>
+                            <td>فيزياء</td>
+                            <td><span class="badge center">سنتر</span></td>
+                            <td>10:00 ص - 02:00 ظ</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>إنجليزي</td>
+                            <td><span class="badge center">سنتر</span></td>
+                            <td>05:00 م - 07:30 م</td>
+                            <td>-</td>
+                        </tr>
+
+                        <!-- الأربعاء -->
+                        <tr style="background-color: #fffde7;">
+                            <td><strong>الأربعاء</strong></td>
+                            <td colspan="4" style="color:#f57f17; font-weight:bold;">🌟 يوم الذهب 2 (إلا لو حجزت فيزياء أونلاين)</td>
+                        </tr>
+
+                        <!-- الخميس -->
+                        <tr>
+                            <td><strong>الخميس</strong></td>
+                            <td>أحياء</td>
+                            <td><span class="badge online">أونلاين</span></td>
+                            <td>تواريخ محددة</td>
+                            <td>
+                                <span class="date-tag">11/20</span> <span class="date-tag">12/4</span> <span class="date-tag">12/11</span> <span class="date-tag">12/18</span>
+                            </td>
+                        </tr>
+
+                        <!-- الجمعة -->
+                        <tr>
+                            <td><strong>الجمعة</strong></td>
+                            <td>فرنساوي</td>
+                            <td><span class="badge center">سنتر</span></td>
+                            <td>08:00 م - 11:00 م</td>
+                            <td>كل أسبوعين</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TAB 3: DECEMBER (RESCUE) ================= -->
+    <div id="december" class="tab-content">
+        <div class="card phase-dec">
+            <div class="card-header">
+                <span class="card-title">🛡️ خطة شهر الإنقاذ (ديسمبر 2025)</span>
+                <span class="phase-badge">المرحلة 1</span>
+            </div>
+            <p><strong>الهدف:</strong> القضاء على المتراكمات تماماً + مواكبة الجديد.</p>
+        </div>
+
+        <!-- أسبوع 1 -->
+        <div class="card">
+            <div class="card-header"><span class="card-title" style="font-size:1rem;">الأسبوع الأول (3/12 - 9/12)</span></div>
+            <div class="task-list">
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w1_chem">
+                    <span><strong>متراكم كيمياء:</strong> مراجعة الباب الأول كاملاً.</span>
+                </label>
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w1_bio">
+                    <span><strong>متراكم أحياء:</strong> مراجعة الفصل الأول + حل أسئلة.</span>
+                </label>
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w1_new">
+                    <span><strong>الجديد:</strong> الالتزام بحصص الأسبوع الحالية دون تأخير.</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- أسبوع 2 -->
+        <div class="card">
+            <div class="card-header"><span class="card-title" style="font-size:1rem;">الأسبوع الثاني (10/12 - 16/12)</span></div>
+            <div class="task-list">
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w2_phys">
+                    <span><strong>متراكم فيزياء:</strong> حل مكثف على الفصل الأول.</span>
+                </label>
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w2_eng">
+                    <span><strong>متراكم إنجليزي:</strong> مراجعة Unit 1 + Unit 2.</span>
+                </label>
+                <label class="task-item" style="border-right: 4px solid var(--secondary); background-color: #ffebee;">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w2_event">
+                    <span style="color:#b71c1c;"><strong>⚠️ حدث هام:</strong> حصة أحياء أونلاين يوم الخميس 11/12.</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- أسبوع 3 -->
+        <div class="card">
+            <div class="card-header"><span class="card-title" style="font-size:1rem;">الأسبوع الثالث (17/12 - 23/12)</span></div>
+            <div class="task-list">
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w3_geo">
+                    <span><strong>متراكم جيولوجيا:</strong> مراجعة الفصل الأول.</span>
+                </label>
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w3_arab">
+                    <span><strong>متراكم عربي:</strong> مراجعة النحو (الوحدة 1 & 2).</span>
+                </label>
+                <label class="task-item" style="border-right: 4px solid var(--secondary); background-color: #ffebee;">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w3_event">
+                    <span style="color:#b71c1c;"><strong>⚠️ حدث هام:</strong> حصص أحياء أونلاين (الخميس 18/12 + الاثنين 22/12).</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- أسبوع 4 -->
+        <div class="card">
+            <div class="card-header"><span class="card-title" style="font-size:1rem;">الأسبوع الرابع (24/12 - 31/12)</span></div>
+            <div class="task-list">
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w4_phys">
+                    <span><strong>متراكم فيزياء:</strong> حل الفصل الثاني.</span>
+                </label>
+                <label class="task-item">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w4_chem">
+                    <span><strong>متراكم كيمياء:</strong> تعويض ما فاتك من الباب الثالث.</span>
+                </label>
+                <label class="task-item" style="border-right: 4px solid var(--success);">
+                    <input type="checkbox" onchange="saveTask(this)" id="dec_w4_goal">
+                    <span style="color:var(--success);"><strong>🏁 الهدف النهائي:</strong> دخول 1 يناير 2026 "نظيف" بدون متراكمات.</span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TAB 4: JAN/FEB (DEPTH) ================= -->
+    <div id="jan-feb" class="tab-content">
+        <div class="card phase-jan">
+            <div class="card-header">
+                <span class="card-title">🚀 مرحلة العُمق والثبات (يناير - فبراير 2026)</span>
+                <span class="phase-badge" style="background-color: #8e24aa;">المرحلة 2</span>
+            </div>
+            <p><strong>الشعار:</strong> أكون أو لا أكون. (عضوية، فيزياء حديثة، مناعة).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-title">📅 الروتين اليومي الثابت (يناير - فبراير)</span></div>
+            <p style="font-size:0.9rem; color:#666; margin-bottom:10px;">* الجدول مصمم للتعامل مع ضغط الدروس الجديد.</p>
+            
+            <div style="overflow-x:auto;">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>الصباح (6ص - 10ص)</th>
+                            <th>الظهيرة (الدروس)</th>
+                            <th>المساء (المذاكرة الذاتية)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>السبت</td>
+                            <td>راحة خفيفة / قراءة</td>
+                            <td>🔴 <strong>معسكر:</strong> عربي (أونلاين) + كيمياء (أونلاين)</td>
+                            <td>مراجعة سريعة للملاحظات فقط + نوم</td>
+                        </tr>
+                        <tr>
+                            <td>الأحد</td>
+                            <td>مذاكرة <strong>الكيمياء العضوية</strong> (حصة السبت)</td>
+                            <td>مذاكرة عربي (حصة السبت) + جيولوجيا</td>
+                            <td>حل واجب الجيولوجيا (علوم بيئة)</td>
+                        </tr>
+                        <tr>
+                            <td>الاثنين</td>
+                            <td>حل <strong>فيزياء حديثة</strong> (فصل 5/6)</td>
+                            <td>سنتر عربي (3م - 6:30م)</td>
+                            <td>مذاكرة العربي + (أحياء إذا وجد)</td>
+                        </tr>
+                        <tr>
+                            <td>الثلاثاء</td>
+                            <td>تحضير فيزياء (قراءة)</td>
+                            <td>سنتر فيزياء + سنتر إنجليزي</td>
+                            <td>تبييض الملاحظات + حل إنجليزي</td>
+                        </tr>
+                        <tr>
+                            <td>الأربعاء</td>
+                            <td>مذاكرة <strong>أحياء</strong> (مناعة / DNA)</td>
+                            <td>فترة مفتوحة للمتأخرات</td>
+                            <td>حل شامل كيمياء عضوية (ضروري جداً)</td>
+                        </tr>
+                        <tr>
+                            <td>الخميس</td>
+                            <td>مذاكرة فرنساوي</td>
+                            <td>تكملة مذاكرة العربي</td>
+                            <td>أحياء (أونلاين) أو حل فيزياء</td>
+                        </tr>
+                        <tr>
+                            <td>الجمعة</td>
+                            <td>🔴 <strong>امتحان شامل (ساعتين)</strong></td>
+                            <td>إنجليزي (Skills & Story)</td>
+                            <td>سنتر فرنساوي (ليلاً)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= TAB 5: MARCH (FINISH) ================= -->
+    <div id="march" class="tab-content">
+        <div class="card phase-mar">
+            <div class="card-header">
+                <span class="card-title">🔒 مرحلة خط النهاية (مارس 2026)</span>
+                <span class="phase-badge" style="background-color: #00838f;">المرحلة 3</span>
+            </div>
+            <p style="color: #c62828; font-weight: bold;">⚠️ الموعد النهائي للشرح: 31 مارس 2026</p>
+            <div class="task-list" style="margin-top:15px;">
+                <div class="task-item"><span>🧬 <strong>الأحياء:</strong> إنهاء RNA والهندسة الوراثية.</span></div>
+                <div class="task-item"><span>🧪 <strong>الكيمياء:</strong> إنهاء الإسترات (ختام العضوية).</span></div>
+                <div class="task-item"><span>⚛️ <strong>الفيزياء:</strong> إنهاء الإلكترونيات (الترانزستور).</span></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><span class="card-title">تعديل الروتين لمارس</span></div>
+            <ul>
+                <li>نفس جدول يناير/فبراير.</li>
+                <li><strong>لكن:</strong> تقليص وقت الراحة ظهراً نصف ساعة.</li>
+                <li><strong>إضافة:</strong> ساعة مذاكرة من 10م لـ 11م يومياً لإنهاء المناهج.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= TAB 6: APRIL (FRAGMENTATION) ================= -->
+    <div id="april" class="tab-content">
+        <div class="card phase-apr">
+            <div class="card-header">
+                <span class="card-title">🧱 مرحلة التفتيت (أبريل 2026)</span>
+                <span class="phase-badge" style="background-color: #fb8c00;">المرحلة 4</span>
+            </div>
+            <p><strong>الشعار:</strong> إعادة البناء (مراجعة ربع المنهج كل أسبوع).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-title">📅 جدول "المعسكر المنزلي" (أبريل)</span></div>
+            <p style="font-size:0.9rem; margin-bottom:10px;">* يفترض هذا الجدول توقف معظم الدروس وتحولها لمراجعات.</p>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th>التوقيت</th>
+                        <th>النشاط</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>06:00 ص - 09:00 ص</td>
+                        <td><strong>مادة علمية (1)</strong></td>
+                        <td>مراجعة الجزء المحدد من الربع (مثلاً: نصف الباب 1 كيمياء) + حل.</td>
+                    </tr>
+                    <tr>
+                        <td>09:00 ص - 10:00 ص</td>
+                        <td>إفطار وراحة</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>10:00 ص - 01:00 م</td>
+                        <td><strong>مادة علمية (2)</strong></td>
+                        <td>مراجعة الجزء المحدد (مثلاً: فصل 1 فيزياء) + حل.</td>
+                    </tr>
+                    <tr>
+                        <td>01:00 م - 04:00 م</td>
+                        <td><strong>لغات / عربي</strong></td>
+                        <td>حل قطع (Comprehension) + نحو + حفظ كلمات.</td>
+                    </tr>
+                    <tr>
+                        <td>04:00 م - 06:00 م</td>
+                        <td>راحة / غداء</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>06:00 م - 09:00 م</td>
+                        <td>🔴 <strong>بوكليت جزئي</strong></td>
+                        <td>حل امتحان (Booklet) على الربع الذي ذاكرته صباحاً.</td>
+                    </tr>
+                    <tr>
+                        <td>09:00 م - 11:00 م</td>
+                        <td>دروس المراجعة</td>
+                        <td>حضور سنتر مراجعة نهائية (إذا وجد) أو تكملة حل.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ================= TAB 7: MAY (SIMULATION) ================= -->
+    <div id="may" class="tab-content">
+        <div class="card phase-may">
+            <div class="card-header">
+                <span class="card-title">⚔️ مرحلة المحاكاة (مايو 2026)</span>
+                <span class="phase-badge" style="background-color: #d32f2f;">المرحلة 5</span>
+            </div>
+            <p><strong>الشعار:</strong> بروفة الحرب (أنت لا تذاكر، أنت تمتحن).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><span class="card-title">📅 الروتين اليومي الصارم (مايو)</span></div>
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th style="width:130px;">الساعة</th>
+                        <th>المهمة</th>
+                        <th>تعليمات التنفيذ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>08:30 ص</td>
+                        <td>تهيئة اللجنة</td>
+                        <td>الجلوس على المكتب. إبعاد الموبايل. تجهيز القلم والورقة.</td>
+                    </tr>
+                    <tr style="background:#ffebee;">
+                        <td>09:00 ص - 12:00 ظ</td>
+                        <td>🔴 <strong>امتحان شامل (1)</strong></td>
+                        <td>حل امتحان كامل (3 ساعات) كأنك في اللجنة. ممنوع القيام.</td>
+                    </tr>
+                    <tr>
+                        <td>12:00 ظ - 02:00 م</td>
+                        <td>التصحيح والتحليل</td>
+                        <td>تصحيح الامتحان. معرفة الأخطاء. <strong>مراجعة درس الخطأ فوراً.</strong></td>
+                    </tr>
+                    <tr>
+                        <td>02:00 م - 04:00 م</td>
+                        <td>راحة وغداء</td>
+                        <td>فصل تام عن المذاكرة.</td>
+                    </tr>
+                    <tr style="background:#e3f2fd;">
+                        <td>04:00 م - 07:00 م</td>
+                        <td>🔵 <strong>امتحان شامل (2)</strong></td>
+                        <td>حل امتحان لمادة أخرى (أو نموذج وزاري استرشادي).</td>
+                    </tr>
+                    <tr>
+                        <td>08:00 م - 10:00 م</td>
+                        <td>علاج الثغرات</td>
+                        <td>مذاكرة النقاط التي وقفت أمامك في امتحانات اليوم.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card">
+            <div class="card-header"><span class="card-title">🏁 مرحلة العد التنازلي (يونيو)</span></div>
+            <ul>
+                <li><strong>1/6 إلى 10/6:</strong> استمرار حل الشوامل (فيزياء/كيمياء/أحياء) للحفاظ على الذاكرة.</li>
+                <li><strong>10/6 إلى 14/6:</strong> إيقاف المواد العلمية. التركيز على (الفرنساوي + الاقتصاد والإحصاء).</li>
+                <li><strong>15/6 إلى ليلة الامتحان:</strong> معسكر اللغة العربية المغلق.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ================= TAB 8: LIFESTYLE ================= -->
+    <div id="lifestyle" class="tab-content">
+        <div class="lifestyle-grid">
+            <div class="card">
+                <div class="card-header"><span class="card-title">🍅 تقنية المذاكرة (Pomodoro)</span></div>
+                <ul style="padding-right:20px;">
+                    <li><strong>الجلسة:</strong> 50 دقيقة تركيز تام (بدون موبايل).</li>
+                    <li><strong>الراحة:</strong> 10 دقائق (تحرك من مكانك).</li>
+                    <li><strong>بعد 3 جلسات:</strong> راحة طويلة (30-60 دقيقة).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">📚 مصادر لكسر الملل</span></div>
+                <ul style="padding-right:20px;">
+                    <li><strong>Nagwa (نجوى):</strong> للأسئلة القصيرة في المواصلات.</li>
+                    <li><strong>Youtube:</strong> قناة Physics for Engineers للمسائل العالية.</li>
+                    <li><strong>Youtube:</strong> جيو ماجد إمام (لمراجعة الجيولوجيا).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><span class="card-title">🚨 بروتوكول الطوارئ</span></div>
+                <p>ماذا تفعل لو مرضت أو ضاع يوم؟</p>
+                <ol style="padding-right:20px;">
+                    <li>لا تلغِ جدول اليوم التالي.</li>
+                    <li>استخدم يوم "الجمعة" أو "الأحد" للتعويض.</li>
+                    <li>الأولوية دائماً <strong>للمنهج الجديد</strong>.</li>
+                </ol>
+            </div>
+
+             <div class="card">
+                <div class="card-header"><span class="card-title">📖 كتب المراجعة المقترحة</span></div>
+                <ul style="padding-right:20px;">
+                    <li><strong>الفيزياء:</strong> كتاب الامتحان + نيوتن.</li>
+                    <li><strong>الكيمياء:</strong> كتاب مندليف أو الوافي.</li>
+                    <li><strong>الأحياء:</strong> كتاب الامتحان + التفوق.</li>
+                    <li><strong>الجيولوجيا:</strong> كتاب الامتحان.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>تم تصميم هذه الخطة بواسطة KATCH (النسخة النهائية الشاملة).</p>
+    <p>بالتوفيق يا دكتوره المستقبل! 🩺</p>
+</footer>
+
+<script>
+    // --- 1. Countdown Timer ---
+    const examDate = new Date("June 20, 2026 09:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = examDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = days;
+        document.getElementById("hours").innerText = hours;
+        document.getElementById("minutes").innerText = minutes;
+        document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // --- 2. Tab Switching Logic ---
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    // --- 3. Progress Saving ---
+    function saveTask(checkbox) {
+        localStorage.setItem(checkbox.id, checkbox.checked);
+        updateTaskStyle(checkbox);
+    }
+
+    function loadTasks() {
+        document.querySelectorAll('input[type="checkbox"]').forEach(box => {
+            if (localStorage.getItem(box.id) === 'true') box.checked = true;
+            updateTaskStyle(box);
+        });
+    }
+
+    function updateTaskStyle(checkbox) {
+        if (checkbox.checked) checkbox.closest('.task-item').classList.add('completed');
+        else checkbox.closest('.task-item').classList.remove('completed');
+    }
+
+    // --- 4. Dynamic Daily Schedule (Rich HTML from V1 + V2 Data) ---
+    const dayNames = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    
+    // Rich content for the "Today" tab, using the nice task-item style
+    const routines = {
+        0: `
+            <div class="task-list">
+                <div class="task-item"><span>🧪 <strong>06:00 ص - 10:00 ص:</strong> مذاكرة كيمياء (حصة السبت) فوراً.</span></div>
+                <div class="task-item"><span>📖 <strong>10:30 ص - 01:30 م:</strong> مذاكرة عربي (النحو/النصوص).</span></div>
+                <div class="task-item"><span>🌍 <strong>02:00 م - 06:00 م:</strong> مشاهدة ومذاكرة جيولوجيا (4 ساعات).</span></div>
+                <div class="task-item" style="border-right:4px solid var(--accent)"><span>🛡️ <strong>07:00 م - 10:00 م:</strong> بلوك المتراكمات (استكمال هدف الأسبوع).</span></div>
+            </div>
+        `,
+        1: `
+            <div class="task-list">
+                <div class="task-item"><span>📝 <strong>06:00 ص - 09:00 ص:</strong> حل واجبات متأخرة + مراجعة سريعة.</span></div>
+                <div class="task-item"><span>🏫 <strong>03:00 م - 06:30 م:</strong> حصة عربي (سنتر).</span></div>
+                <div class="task-item"><span>🧬 <strong>08:00 م - 11:00 م:</strong> أحياء أونلاين (يوم 22/12 فقط) أو مذاكرة العربي.</span></div>
+            </div>
+        `,
+        2: `
+            <div class="task-list">
+                <div class="task-item"><span>⚛️ <strong>06:00 ص - 09:00 ص:</strong> تحضير فيزياء (قراءة الدرس).</span></div>
+                <div class="task-item"><span>🏫 <strong>10:00 ص - 02:00 م:</strong> حصة فيزياء (سنتر).</span></div>
+                <div class="task-item"><span>🇬🇧 <strong>05:00 م - 07:30 م:</strong> حصة إنجليزي (سنتر).</span></div>
+                <div class="task-item"><span>✍️ <strong>08:30 م - 10:30 م:</strong> تبييض الملاحظات وحل الواجب السهل.</span></div>
+            </div>
+        `,
+        3: `
+            <div class="task-list">
+                <div class="task-item" style="border-right:4px solid var(--accent)"><span>🛡️ <strong>06:00 ص - 10:00 ص:</strong> بلوك المتراكمات (هدف الأسبوع).</span></div>
+                <div class="task-item"><span>⚛️ <strong>10:30 ص - 01:30 م:</strong> مذاكرة فيزياء + إنجليزي (حصص أمس).</span></div>
+                <div class="task-item"><span>💻 <strong>03:00 م - 07:00 م:</strong> فيزياء أونلاين (لو موجود) أو حل كيمياء.</span></div>
+                <div class="task-item"><span>📱 <strong>08:00 م - 10:00 م:</strong> حل تمارين خفيفة (نجوى/أبواب).</span></div>
+            </div>
+        `,
+        4: `
+            <div class="task-list">
+                <div class="task-item"><span>🇫🇷 <strong>06:00 ص - 09:00 ص:</strong> مذاكرة فرنساوي (تحضير وحل).</span></div>
+                <div class="task-item"><span>📖 <strong>09:30 ص - 12:30 م:</strong> مذاكرة عربي (تثبيت ما فات).</span></div>
+                <div class="task-item" style="background:#ffebee"><span>🧬 <strong>بعد الظهر:</strong> حصة أحياء أونلاين (في تواريخ 4,11,18 ديسمبر).</span></div>
+                <div class="task-item"><span>🔄 <strong>المساء:</strong> مراجعة سريعة للأحياء.</span></div>
+            </div>
+        `,
+        5: `
+            <div class="task-list">
+                <div class="task-item" style="border-right: 4px solid var(--secondary);"><span>📝 <strong>06:00 ص - 09:00 ص:</strong> الاختبار الأسبوعي المقدس (شامل ساعتين).</span></div>
+                <div class="task-item"><span>🇬🇧 <strong>09:30 ص - 12:30 م:</strong> إنجليزي (حفظ كلمات + مراجعة).</span></div>
+                <div class="task-item"><span>🕌 <strong>01:00 م - 05:00 م:</strong> صلاة الجمعة / غداء / راحة تامة.</span></div>
+                <div class="task-item"><span>🇫🇷 <strong>08:00 م - 11:00 م:</strong> حصة الفرنساوي (سنتر) - كل أسبوعين.</span></div>
+            </div>
+        `,
+        6: `
+            <div class="task-list">
+                <div class="task-item" style="background-color: #ffebee;"><span>⚠️ <strong>يوم المعسكر (Survival Mode):</strong></span></div>
+                <div class="task-item"><span>🏫 <strong>12:00 ظ - 06:30 م:</strong> عربي (أونلاين).</span></div>
+                <div class="task-item"><span>🧪 <strong>06:30 م - 10:00 م:</strong> كيمياء (أونلاين).</span></div>
+                <div class="task-item"><span>🌍 <strong>الجيولوجيا:</strong> رحّلها لصباح الأحد لتخفيف الضغط.</span></div>
+                <div class="task-item"><span>😴 <strong>قبل النوم:</strong> قراءة عناوين فقط.</span></div>
+            </div>
+        `
+    };
+
+    function loadDailyRoutine() {
+        const today = new Date();
+        const dayIndex = today.getDay(); // 0 is Sunday
+        
+        document.getElementById("currentDayName").innerText = dayNames[dayIndex];
+        document.getElementById("dailyRoutineContainer").innerHTML = routines[dayIndex];
+    }
+
+    // --- Initialize ---
+    window.onload = function() {
+        loadTasks();
+        loadDailyRoutine();
+    };
+
+</script>
+
+</body>
+</html>
